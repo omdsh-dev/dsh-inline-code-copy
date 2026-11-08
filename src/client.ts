@@ -104,11 +104,15 @@ window.__ModuleLoader__.load({
       toast.setAttribute('aria-live', 'polite');
       doc.body.append(toast);
 
+      let disposed = false;
       let toastTimer: number | undefined;
       const pulses = new Map<HTMLElement, number>();
 
-      const showToast = (message: string) => {
-        toast.textContent = message;
+      const showToast = (ok: boolean) => {
+        if (disposed) return;
+        const language = doc.documentElement.lang.trim() || win.navigator.language;
+        const chinese = /^zh(?:-|$)/i.test(language);
+        toast.textContent = ok ? (chinese ? '已复制' : 'Copied') : (chinese ? '复制失败' : 'Copy failed');
         toast.dataset.show = '';
         win.clearTimeout(toastTimer);
         toastTimer = win.setTimeout(() => { delete toast.dataset.show; }, TOAST_MS);
@@ -136,11 +140,12 @@ window.__ModuleLoader__.load({
         const text = code.textContent ?? '';
         if (!text) return;
         pulse(code);
-        void copyText(doc, text).then(ok => showToast(ok ? '已复制' : '复制失败'));
+        void copyText(doc, text).then(showToast);
       };
 
       doc.addEventListener('click', onClick);
       return () => {
+        disposed = true;
         doc.removeEventListener('click', onClick);
         win.clearTimeout(toastTimer);
         for (const [code, timer] of pulses) {

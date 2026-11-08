@@ -12,13 +12,15 @@
   },
   "scripts": {
     "build": "pnpm run typecheck && node build.ts",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tools/tsconfig.json && tsc -p tsconfig.json --noEmit"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
-    "typescript": "catalog:"
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "@types/node": "24.19.2"
   },
   "dsh": {
     "bundle": {
@@ -36,11 +38,10 @@
   "author": "shellRaining",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shellRaining/dsh-plugins.git",
-    "directory": "plugins/inline-code-copy"
+    "url": "git+https://github.com/omdsh-dev/dsh-inline-code-copy.git"
   },
-  "homepage": "https://github.com/shellRaining/dsh-plugins/tree/main/plugins/inline-code-copy#readme",
-  "bugs": "https://github.com/shellRaining/dsh-plugins/issues",
+  "homepage": "https://github.com/omdsh-dev/dsh-inline-code-copy#readme",
+  "bugs": "https://github.com/omdsh-dev/dsh-inline-code-copy/issues",
   "keywords": [
     "deepseek-harness",
     "dsh",
@@ -55,6 +56,10 @@
     "client.js",
     "cordis.patch.yml",
     "icon.png",
-    "locale"
-  ]
+    "locale",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "packageManager": "pnpm@12.6.0"
 }

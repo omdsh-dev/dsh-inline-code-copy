@@ -89,10 +89,14 @@
 				toast.setAttribute("role", "status");
 				toast.setAttribute("aria-live", "polite");
 				doc.body.append(toast);
+				let disposed = false;
 				let toastTimer;
 				const pulses = /* @__PURE__ */ new Map();
-				const showToast = (message) => {
-					toast.textContent = message;
+				const showToast = (ok) => {
+					if (disposed) return;
+					const language = doc.documentElement.lang.trim() || win.navigator.language;
+					const chinese = /^zh(?:-|$)/i.test(language);
+					toast.textContent = ok ? chinese ? "已复制" : "Copied" : chinese ? "复制失败" : "Copy failed";
 					toast.dataset.show = "";
 					win.clearTimeout(toastTimer);
 					toastTimer = win.setTimeout(() => {
@@ -118,10 +122,11 @@
 					const text = code.textContent ?? "";
 					if (!text) return;
 					pulse(code);
-					copyText(doc, text).then((ok) => showToast(ok ? "已复制" : "复制失败"));
+					copyText(doc, text).then(showToast);
 				};
 				doc.addEventListener("click", onClick);
 				return () => {
+					disposed = true;
 					doc.removeEventListener("click", onClick);
 					win.clearTimeout(toastTimer);
 					for (const [code, timer] of pulses) {
