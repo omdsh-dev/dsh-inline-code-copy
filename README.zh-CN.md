@@ -33,13 +33,13 @@ agent 未经用户明确授权，不得新增或改写测试。仓库没有测�
 
 ## 发布前清单
 
-- 确认目标仓库，并在 `omdsh-dev` 登记主要维护者。包内仓库链接指向预定迁入位置，不代表迁移已经完成。
-- 核对包名、发布版本、许可证、宿主兼容性和两份 README。当前保留 0.1.6 供迁移准备，不要重复发布 npm 已存在的版本。
+- 确认目标仓库，并在 `omdsh-dev` 登记主要维护者。包内仓库链接应指向当前独立仓库。
+- 核对包名、发布版本、许可证、宿主兼容性和两份 README。不要重复发布 npm 已存在的版本。
 - 执行上面的命令，检查压缩包包含宿主与客户端入口、patch、图标、两份语言元数据、许可证和两份 README。
 - 在实际 DSH 页面检查中英文成功与失败提示、代码内链接与按钮、文字选择、代码块排除、减少动态效果、明暗主题、插件启停，以及复制尚未完成就停用插件的情况。未经允许不修改用户 profile。
 - 提交的构建产物必须与源码一致。CI 执行类型检查、构建、产物差异检查和压缩包检查。
 - 将 npm trusted publisher 重新绑定到 `omdsh-dev/dsh-inline-code-copy` 的 `.github/workflows/release.yml`，保留现有 npm 包名与所有权。仓库迁移后需要重新绑定，不添加 npm token。
-- 发布只允许在 `main` 上手动触发 `workflow_dispatch`，必须显式填写与 `package.json` 一致的 `version`，使用 OIDC 和 provenance。推送到 `main` 或创建 tag 都不会自动发布。版本变更与发布需另行授权，本次整理不执行发布。
+- 发布只允许在 `main` 上手动触发 `workflow_dispatch`，必须显式填写与 `package.json` 一致的 `version`，使用 OIDC 和 provenance。推送到 `main` 或创建 tag 都不会自动发布。版本变更与发布需明确授权。
 
 ## 许可
 

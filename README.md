@@ -34,12 +34,12 @@ Agents must not add or modify tests without explicit user permission. There is n
 ## Before publishing
 
 - Confirm the target repository and register its primary maintainer with `omdsh-dev`. The repository URLs in package metadata describe the intended destination, not proof that migration is complete.
-- Review the package name, release version, license, host compatibility, and both READMEs. Version 0.1.6 is retained for migration preparation; do not try to republish an existing npm version.
+- Review the package name, release version, license, host compatibility, and both READMEs. Do not try to republish an existing npm version.
 - Run the commands above, inspect the tarball, and confirm it contains the host/client entries, patch, icon, both locale files, license, and both READMEs.
 - In an actual DSH profile, verify Chinese/English success and failure messages, links and buttons inside code, selection, fenced code exclusion, reduced motion, theme variants, plugin enable/disable, and a pending clipboard operation finishing after disable. Do not change a user's profile without permission.
 - Keep committed bundles consistent with the build. CI runs type checking, builds, checks bundle drift, and inspects a packed archive.
 - Configure npm trusted publishing for `omdsh-dev/dsh-inline-code-copy` and `.github/workflows/release.yml`, preserving the existing npm package identity and ownership. Repository migration requires rebinding the publisher. Do not add npm tokens.
-- Publishing is manual only: the release workflow accepts `workflow_dispatch` on `main`, requires an explicit `version` input matching `package.json`, and uses OIDC with provenance. Pushes to `main` and tags never publish automatically. Trigger it only after an authorized version change and review; this preparation does not publish anything.
+- Publishing is manual only: the release workflow accepts `workflow_dispatch` on `main`, requires an explicit `version` input matching `package.json`, and uses OIDC with provenance. Pushes to `main` and tags never publish automatically. Trigger it only after an authorized version change and review.
 
 ## License
 
