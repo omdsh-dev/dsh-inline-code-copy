@@ -1,6 +1,6 @@
 {
   "name": "@shellraining/dsh-inline-code-copy",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "type": "module",
   "description": "点击助手回复中的行内代码即可复制。",
   "main": "./index.js",
@@ -15,7 +15,8 @@
     "typecheck": "tsc -p tools/tsconfig.json && tsc -p tsconfig.json --noEmit"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.2-rc.1 <0.4.0"
   },
   "devDependencies": {
     "typescript": "7.0.2",
@@ -28,10 +29,7 @@
     },
     "client": {
       "platform": "web",
-      "immediately": true,
-      "inject": [
-        "@deepseek-ai/dsh-client-ui-chat"
-      ]
+      "inject": []
     }
   },
   "license": "MIT",

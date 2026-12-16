@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Click inline code in assistant replies to copy its text. A short pulse and a status message confirm the result. Links, buttons, fenced code blocks, modifier-clicks, and text selections keep their normal behavior.
+Click settled inline code in assistant replies to copy its text. A short pulse and a status message confirm the result. Links, buttons, fenced code blocks, streaming output, modifier-clicks, and active text selections keep their normal behavior.
 
 ## Install
 
@@ -14,7 +14,7 @@ dsh plugin --profile web add @shellraining/dsh-inline-code-copy
 
 Status messages use Chinese when the document language is `zh` or a `zh-*` locale, and English otherwise. If the document has no language, the browser language is used. There are no settings or stored preferences.
 
-The plugin uses DSH design tokens and works without the Fluent theme. It does not bundle React or import another plugin's implementation. It recognizes assistant output through `data-chat-flow-kind="assistant-step"`; changes to this host attribute require a compatibility review. The package retains its existing Node >=20 runtime declaration; development requires Node >=24.9.0. No broader DSH compatibility guarantee is implied.
+The plugin uses DSH design tokens and works with or without the Fluent theme. It does not bundle React or import another plugin's implementation. It recognizes assistant output through `data-chat-flow-kind="assistant-step"`; changes to this host attribute require a compatibility review. The package declares `engines` for Node `>=24.9.0` and DSH `>=0.2.2-rc.1 <0.4.0`.
 
 ## Develop
 
@@ -36,7 +36,7 @@ Agents must not add or modify tests without explicit user permission. There is n
 - Confirm the target repository and register its primary maintainer with `omdsh-dev`. The repository URLs in package metadata describe the intended destination, not proof that migration is complete.
 - Review the package name, release version, license, host compatibility, and both READMEs. Do not try to republish an existing npm version.
 - Run the commands above, inspect the tarball, and confirm it contains the host/client entries, patch, icon, both locale files, license, and both READMEs.
-- In an actual DSH profile, verify Chinese/English success and failure messages, links and buttons inside code, selection, fenced code exclusion, reduced motion, theme variants, plugin enable/disable, and a pending clipboard operation finishing after disable. Do not change a user's profile without permission.
+- In an actual DSH profile, verify Chinese/English success and failure messages, links and buttons around or inside code, active text selections, fenced code and streaming exclusion, reduced motion, theme variants, plugin enable/disable, and a pending clipboard operation finishing after disable. Do not change a user's profile without permission.
 - Keep committed bundles consistent with the build. CI runs type checking, builds, checks bundle drift, and inspects a packed archive.
 - Configure npm trusted publishing for `omdsh-dev/dsh-inline-code-copy` and `.github/workflows/release.yml`, preserving the existing npm package identity and ownership. Repository migration requires rebinding the publisher. Do not add npm tokens.
 - Publishing is manual only: the release workflow accepts `workflow_dispatch` on `main`, requires an explicit `version` input matching `package.json`, and uses OIDC with provenance. Pushes to `main` and tags never publish automatically. Trigger it only after an authorized version change and review.
