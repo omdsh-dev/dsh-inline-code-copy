@@ -1,6 +1,6 @@
 {
   "name": "@shellraining/dsh-inline-code-copy",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "type": "module",
   "description": "点击助手回复中的行内代码即可复制。",
   "main": "./index.js",
@@ -16,7 +16,7 @@
   },
   "engines": {
     "node": ">=24.9.0",
-    "dsh": ">=0.2.2-rc.1 <0.4.0"
+    "dsh": ">=0.2.2-rc.1 <0.5.0"
   },
   "devDependencies": {
     "typescript": "7.0.2",

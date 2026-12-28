@@ -14,7 +14,7 @@ dsh plugin --profile web add @shellraining/dsh-inline-code-copy
 
 Status messages use Chinese when the document language is `zh` or a `zh-*` locale, and English otherwise. If the document has no language, the browser language is used. There are no settings or stored preferences.
 
-The plugin uses DSH design tokens and works with or without the Fluent theme. It does not bundle React or import another plugin's implementation. It recognizes assistant output through `data-chat-flow-kind="assistant-step"`; changes to this host attribute require a compatibility review. The package declares `engines` for Node `>=24.9.0` and DSH `>=0.2.2-rc.1 <0.4.0`.
+The plugin uses DSH design tokens and works with or without the Fluent theme. It does not bundle React or import another plugin's implementation. It recognizes assistant output through `data-chat-flow-kind="assistant-step"`; changes to this host attribute require a compatibility review. The package declares `engines` for Node `>=24.9.0` and DSH `>=0.2.2-rc.1 <0.5.0` (checked against DSH 0.4.0-rc.1).
 
 ## Develop
 
