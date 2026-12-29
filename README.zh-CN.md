@@ -14,7 +14,7 @@ dsh plugin --profile web add @shellraining/dsh-inline-code-copy
 
 提示优先跟随文档语言：`zh` 或 `zh-*` 使用中文，其余使用英文；文档未声明语言时跟随浏览器语言。插件没有设置项，也不保存偏好。
 
-样式使用 DSH 设计变量，不要求安装 Fluent 主题（与 Fluent 主题同时启用时亦可兼容），不打包 React，也不导入其他插件的内部实现。助手输出通过 `data-chat-flow-kind="assistant-step"` 识别，宿主变更该属性后需要核对兼容性。包在 `engines` 中声明要求 Node `>=24.9.0` 与 DSH `>=0.2.2-rc.1 <0.5.0`（已核对 DSH 0.4.0-rc.1）。
+样式使用 DSH 设计变量，不要求安装 Fluent 主题（与 Fluent 主题同时启用时亦可兼容），不打包 React，也不导入其他插件的内部实现。助手输出通过 `data-chat-flow-kind="assistant-step"` 识别，宿主变更该属性后需要核对兼容性。包在 `engines` 中声明要求 Node `>=24.9.0` 与 DSH `>=0.2.2-rc.1 <0.5.0`（已核对 DSH 0.4.0-rc.2）。
 
 ## 开发
 
