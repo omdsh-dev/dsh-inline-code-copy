@@ -1,12 +1,13 @@
 {
   "name": "@shellraining/dsh-inline-code-copy",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "type": "module",
   "description": "点击助手回复中的行内代码即可复制。",
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
+    "./icon": "./icon.svg",
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
@@ -48,13 +49,13 @@
   "publishConfig": {
     "access": "public"
   },
-  "icon": "./icon.png",
+  "icon": "./icon.svg",
   "files": [
     "index.js",
     "client.js",
     "cordis.patch.yml",
-    "icon.png",
     "locale",
+    "icon.svg",
     "README.md",
     "README.zh-CN.md",
     "LICENSE"
